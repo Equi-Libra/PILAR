@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Rede dos Pilares — CMS</title>
+  <meta name="theme-color" content="#0b0f14" />
+  <style>
+    :root{--bg:#0b0f14;--ink:#e6edf3;--muted:#9fb0c0;--brand:#6ae3ff;--brand-2:#b388ff;--accent:#00ffa3;--shadow:0 10px 30px rgba(0,0,0,.35)}
+    *{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,-apple-system,Segoe UI,Roboto}
+    a{color:var(--brand);text-decoration:none}
+    .wrap{max-width:980px;margin:0 auto;padding:16px}
+    header{position:sticky;top:0;z-index:40;backdrop-filter:saturate(1.2) blur(10px);background:linear-gradient(180deg, rgba(11,15,20,.9), rgba(11,15,20,.45) 70%, rgba(11,15,20,0)); border-bottom:1px solid rgba(255,255,255,.06)}
+    nav{display:flex;gap:.5rem;align-items:center;justify-content:space-between;padding:10px 16px}
+    nav .logo{display:flex;gap:.5rem;align-items:center;font-weight:800}
+    nav .logo .dot{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--accent),var(--brand));box-shadow:0 0 28px rgba(0,255,163,.35)}
+    nav .tabs{display:flex;gap:.5rem;overflow:auto}
+    nav .tabs a{white-space:nowrap;padding:.6rem .9rem;border-radius:999px;background:#0f1520;border:1px solid rgba(255,255,255,.06)}
+    .hero{min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+    .bg-glow{position:absolute;inset:-20%;filter:blur(60px);background:radial-gradient(60% 60% at 50% 30%, rgba(106,227,255,.18), transparent 60%), radial-gradient(50% 50% at 70% 70%, rgba(179,136,255,.18), transparent 60%)}
+    .hero h1{font-size:clamp(28px,5vw,48px);margin:0 0 10px}
+    .hero p{font-size:clamp(15px,2.6vw,18px);margin:0 auto 18px;color:var(--muted);max-width:680px}
+    .btn{display:inline-flex;gap:.5rem;align-items:center;padding:.9rem 1.2rem;border-radius:12px;background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#081018;font-weight:700;border:0;box-shadow:0 8px 24px rgba(106,227,255,.25)}
+    .btn.secondary{background:#172033;color:var(--ink);border:1px solid rgba(255,255,255,.08)}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px}
+    @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+    .card{padding:16px;border-radius:16px;background:linear-gradient(180deg,#0f1623,#0c1119);border:1px solid rgba(255,255,255,.06);box-shadow:var(--shadow)}
+    .card h3{margin:.2rem 0 .4rem;font-size:1.05rem}
+    .muted{color:var(--muted)}
+    section{padding:24px 16px}
+    .chip{display:inline-flex;gap:.4rem;align-items:center;padding:.35rem .6rem;background:#0e1726;border:1px solid rgba(255,255,255,.06);border-radius:999px;font-size:.78rem;color:var(--muted)}
+    footer{padding:28px 16px;text-align:center;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <div class="logo"><span class="dot"></span> Rede dos Pilares</div>
+      <div class="tabs">
+        <a href="#home">Início</a>
+        <a href="#pilares">Pilares</a>
+        <a href="admin/">Admin</a>
+      </div>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="bg-glow"></div>
+    <div class="wrap">
+      <h1>Publique aqui o seu PILAR</h1>
+      <p>Agora com painel <strong>Admin</strong> para editar e publicar direto do site (acesso restrito).</p>
+      <div class="cta">
+        <a class="btn" href="#pilares">Ver Pilares</a>
+        <a class="btn secondary" href="admin/">Abrir Admin</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="pilares" class="wrap">
+    <h2 style="margin:6px 0 10px">Pilares publicados</h2>
+    <p class="muted">Carregado de <code>pilares.json</code>. Edite via <strong>Admin</strong>.</p>
+    <div id="pilaresGrid" class="grid"></div>
+  </section>
+
+  <footer>© Rede dos Pilares — CMS estático com Decap CMS (Netlify Identity + Git Gateway).</footer>
+
+  <script>
+    async function loadPilares(){
+      const grid=document.getElementById('pilaresGrid');
+      grid.innerHTML='<div class="card"><p>Carregando…</p></div>';
+      let items=[];
+      try{ const r=await fetch('pilares.json',{cache:'no-store'}); items=await r.json(); }
+      catch(e){ items=[{slug:'lourds-3765-ep01',title:'Lourds 3.765 — Episódio 01',desc:'Fallback.'}]; }
+      grid.innerHTML='';
+      for(const p of items){
+        const el=document.createElement('div'); el.className='card';
+        el.innerHTML=`<div class="chip">PILAR</div>
+          <h3>${escapeHtml(p.title)}</h3>
+          <p class="muted">${escapeHtml(p.desc||'')}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn" href="ler.html?slug=${encodeURIComponent(p.slug)}">Ler</a>
+          </div>`;
+        grid.appendChild(el);
+      }
+    }
+    function escapeHtml(s){return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+    loadPilares();
+  </script>
+</body>
+</html>

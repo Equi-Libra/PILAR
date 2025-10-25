@@ -1,0 +1,18 @@
+{
+  "title": "Lourds 3.765 — Episódio 01",
+  "panels": [
+    {
+      "bg": "gradient:radial",
+      "caption": "Prólogo: o ar pesa antes da tempestade."
+    },
+    {
+      "bg": "gradient:deep",
+      "caption": "Sutileza no canto do olho — algo se move… toque 🔊 para uma ambiência.",
+      "audio": "/media/ambiencia-demo.mp3"
+    },
+    {
+      "bg": "gradient:dark",
+      "caption": "Em primeira pessoa: o impacto se aproxima. Coração em tiro curto."
+    }
+  ]
+}

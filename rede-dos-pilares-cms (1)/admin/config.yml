@@ -1,0 +1,45 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "media"
+public_folder: "/media"
+
+publish_mode: editorial_workflow
+
+collections:
+  - name: "pilares"
+    label: "Pilares (lista pública)"
+    files:
+      - file: "pilares.json"
+        label: "Lista de Pilares"
+        name: "pilares_json"
+        format: "json"
+        fields:
+          - label: "Pilares"
+            name: ""
+            widget: "list"
+            summary: "{{fields.title}} (slug: {{fields.slug}})"
+            fields:
+              - {label: "slug", name: "slug", widget: "string"}
+              - {label: "title", name: "title", widget: "string"}
+              - {label: "desc", name: "desc", widget: "text", required: false}
+
+  - name: "obras"
+    label: "Obras (episódios)"
+    label_singular: "Obra"
+    folder: "obras"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - {label: "title", name: "title", widget: "string"}
+      - label: "panels"
+        name: "panels"
+        widget: "list"
+        label_singular: "Painel"
+        fields:
+          - {label: "Background", name: "bg", widget: "string", hint: "Ex.: image:/media/cena1.jpg | gradient:radial | gradient:deep | gradient:dark"}
+          - {label: "Legenda", name: "caption", widget: "text", required: false}
+          - {label: "Áudio (opcional)", name: "audio", widget: "string", required: false, hint: "URL ou caminho, ex.: /media/ambiencia.mp3"}
